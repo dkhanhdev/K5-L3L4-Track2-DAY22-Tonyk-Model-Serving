@@ -1,6 +1,6 @@
 # LAB 22 · Báo cáo: engine + quant nào cho Trợ lý Vận hành trên máy của chúng tôi?
 
-Nhóm: khanhdev (dkhanhdev) · Máy: MSI Thin 15 B13UC (Intel Core i7-13620H, 16 GB RAM, NVIDIA GeForce RTX 3050 Laptop GPU 4 GB VRAM / 45 W TGP, Windows 11) · Engine + phiên bản: llama.cpp 1.1.1-dev (build b12977, commit `1579b0254`, bản CUDA 12.4 x64)
+Nhóm: Ngô Duy Khánh (MSV: 2A202603870) · Máy: MSI Thin 15 B13UC (Intel Core i7-13620H, 16 GB RAM, NVIDIA GeForce RTX 3050 Laptop GPU 4 GB VRAM / 45 W TGP, Windows 11) · Engine + phiên bản: llama.cpp 1.1.1-dev (build b12977, commit `1579b0254`, bản CUDA 12.4 x64)
 Model: Qwen3-1.7B (`--tier 8gb` + `BF16` gốc; chọn cỡ 1.7B thay vì 8B vì GPU rời chỉ có 4 GB VRAM và cần tự tính base logits 16-bit thật cho KLD) · Ngày đo: 08/12/2026
 
 ## Khuyến nghị
