@@ -1,6 +1,6 @@
 {
- "max_mean_kld": null,
- "min_same_top_pct": null,
- "max_vi_drop_pts": null,
- "why": ""
+ "max_mean_kld": 0.05,
+ "min_same_top_pct": 90,
+ "max_vi_drop_pts": 5,
+ "why": "Chốt trước khi đo cho Trợ lý Vận hành LogiX: mean KLD <= 0.05 và trùng token đầu >= 90% để giữ phân phối greedy ổn định khi trích mã đơn, biển số và gọi tool so với bản BF16; điểm 30 task tiếng Việt không được tụt quá 5 điểm % (~1/30 câu) so với bản tham chiếu."
 }

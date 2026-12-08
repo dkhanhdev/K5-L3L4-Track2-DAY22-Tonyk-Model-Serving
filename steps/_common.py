@@ -36,7 +36,16 @@ def machine() -> dict:
             if gpu.returncode == 0 and gpu.stdout.strip():
                 info["gpu"] = gpu.stdout.strip().splitlines()[0]
         else:
-            info["chip"] = platform.processor()
+            cpu = subprocess.run(["powershell", "-NoProfile", "-Command",
+                                  "(Get-CimInstance Win32_Processor).Name; (Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory"],
+                                 capture_output=True, text=True)
+            lines = [x.strip() for x in cpu.stdout.splitlines() if x.strip()]
+            info["chip"] = lines[0] if lines else platform.processor()
+            if len(lines) > 1 and lines[1].isdigit():
+                info["ram_gb"] = round(int(lines[1]) / 2**30)
+            gpu = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"], capture_output=True, text=True)
+            if gpu.returncode == 0 and gpu.stdout.strip():
+                info["gpu"] = gpu.stdout.strip().splitlines()[0]
     except Exception:  # noqa: BLE001 - metadata is best effort
         pass
     return info
@@ -51,7 +60,8 @@ def save(name: str, data: dict) -> Path:
     p = RESULTS / name
     text = json.dumps(data, ensure_ascii=False, indent=1)
     # results/ gets committed: write the lab folder as "." and the home folder as "~", so no username leaks.
-    text = text.replace(json.dumps(str(ROOT))[1:-1] + "/", "").replace(json.dumps(str(Path.home()))[1:-1], "~")
+    root_esc = json.dumps(str(ROOT))[1:-1]
+    text = text.replace(root_esc + "/", "").replace(root_esc + "\\\\", "").replace(json.dumps(str(Path.home()))[1:-1], "~")
     p.write_text(text, encoding="utf-8")
     print(f"→ {p.relative_to(ROOT)}")
     return p
